@@ -1,100 +1,406 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Story Model Car — Dioramas, personnalisation et assemblage</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Model Car | Portfolio</title>
+<meta name="description" content="Découvrez l'univers Story Model Car : voitures miniatures, dioramas et créations personnalisées.">
+
+<style>
+:root {
+  --red: #d92332;
+  --dark: #202124;
+  --grey: #777;
+  --light: #f6f6f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: white;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  background: white;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--red); }
+
+nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:hover { color: var(--red); }
+
+.hero {
+  padding: 95px 7%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background: var(--light);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.1;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+h1 span { color: var(--red); }
+
+.hero p {
+  color: var(--grey);
+  max-width: 480px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--red);
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 3px;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #ad1825;
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 85px 7%;
+}
+
+.section-title {
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  overflow: hidden;
+  background: white;
+}
+
+.card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+}
+
+.card:hover img { transform: scale(1.04); }
+
+.card-image { overflow: hidden; }
+
+.card h3 {
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.card p {
+  color: var(--grey);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.about {
+  background: var(--light);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.about h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.about p {
+  color: var(--grey);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--grey);
+  margin: 15px auto 25px;
+}
+
+footer {
+  padding: 35px 7%;
+  background: #202124;
+  color: white;
+  text-align: center;
+}
+
+footer .logo { margin-bottom: 12px; }
+
+footer p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px 0;
+}
+
+.socials a {
+  font-size: 13px;
+  color: white;
+}
+
+.socials a:hover { color: #ff5965; }
+
+@media (max-width: 768px) {
+  header {
+    height: auto;
+    min-height: 75px;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  nav a { white-space: nowrap; }
+
+  .hero {
+    padding: 75px 6%;
+    min-height: 430px;
+  }
+
+  section { padding: 60px 6%; }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image img { height: 260px; }
+}
+
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr; }
+
+  .card img { height: 240px; }
+
+  .section-title h2,
+  .about h2 { font-size: 28px; }
+
+  h1 { letter-spacing: -1px; }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#accueil" class="brand" aria-label="Story Model Car">
-        <img src="assets/logo.png" alt="Logo Story Model Car" class="logo" />
-      </a>
 
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
-        <a href="#histoire">Notre histoire</a>
-        <a href="#dioramas">Dioramas</a>
-        <a href="#galerie">Galerie</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-    </div>
-  </header>
+<header>
+  <a href="#" class="logo">STORY <span>MODEL CAR</span></a>
 
-  <main id="accueil">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1>Donnez vie à vos <span>histoires miniatures</span></h1>
-          <p class="hero-subtitle">
-            Création de dioramas, personnalisation et assemblage de voitures miniatures de collection.
-          </p>
-          <div class="hero-actions">
-            <a href="#histoire" class="btn btn-primary">Découvrir notre univers</a>
-            <a href="#contact" class="btn btn-secondary">Nous contacter</a>
-          </div>
-        </div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#dioramas">Dioramas</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-        <div class="hero-visual">
-          <img src="assets/hero-atelier.jpg" alt="Atelier de création de dioramas et voitures miniatures" />
-        </div>
+<main>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="eyebrow">Passion automobile miniature</div>
+
+    <h1>
+      L'automobile<br>
+      en version <span>miniature.</span>
+    </h1>
+
+    <p>
+      Bienvenue dans mon univers dédié aux voitures miniatures,
+      aux dioramas et aux créations personnalisées.
+      Chaque modèle raconte une histoire.
+    </p>
+
+    <a href="#realisations" class="button">
+      DÉCOUVRIR MES CRÉATIONS
+    </a>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="section-title">
+    <div class="eyebrow">Mon univers</div>
+    <h2>Mes réalisations</h2>
+    <p>Quelques modèles et créations qui font vivre ma passion.</p>
+  </div>
+
+  <div class="gallery">
+
+    <article class="card">
+      <div class="card-image">
+        <img src="images/voiture-01.jpg" alt="Voiture miniature">
       </div>
-    </section>
+      <h3>Voitures miniatures</h3>
+      <p>Une collection de modèles à découvrir.</p>
+    </article>
 
-    <section id="histoire" class="section">
-      <div class="container">
-        <h2>Notre histoire</h2>
-        <p class="lead">
-          Chaque miniature raconte une scène, une époque ou une passion. Nous concevons des mises en scène sur mesure et des modèles soignés dans le détail.
-        </p>
+    <article class="card" id="dioramas">
+      <div class="card-image">
+        <img src="images/diorama-01.jpg" alt="Diorama miniature">
       </div>
-    </section>
+      <h3>Dioramas</h3>
+      <p>Des décors pour raconter une histoire.</p>
+    </article>
 
-    <section id="dioramas" class="section section-alt">
-      <div class="container">
-        <h2>Dioramas &amp; savoir-faire</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Dioramas</h3>
-            <p>Décors urbains, garages, routes et scènes narratives à l'échelle pour sublimer vos véhicules.</p>
-          </article>
-          <article class="card">
-            <h3>Personnalisation</h3>
-            <p>Patines, décors sur mesure, détails réalistes et mises en situation adaptées à vos envies.</p>
-          </article>
-          <article class="card">
-            <h3>Assemblage &amp; accessoires</h3>
-            <p>Montage minutieux, finitions et éléments d'ambiance pour enrichir vos présentations.</p>
-          </article>
-        </div>
+    <article class="card">
+      <div class="card-image">
+        <img src="images/personnalisation-01.jpg" alt="Personnalisation miniature">
       </div>
-    </section>
+      <h3>Personnalisation</h3>
+      <p>Des modèles transformés avec passion.</p>
+    </article>
 
-    <section id="galerie" class="section">
-      <div class="container">
-        <h2>Galerie</h2>
-        <p class="lead">
-          Ajoutez ici vos plus belles réalisations (dioramas terminés, gros plans, avant/après d'atelier).
-        </p>
-      </div>
-    </section>
+  </div>
+</section>
 
-    <section id="contact" class="section section-alt">
-      <div class="container contact-box">
-        <h2>Contact</h2>
-        <p>Vous avez un projet de diorama ou souhaitez échanger autour de vos miniatures ?</p>
-        <a href="mailto:contact@storymodelcar.example" class="btn btn-primary">Écrire par e-mail</a>
-      </div>
-    </section>
-  </main>
+<section class="about" id="apropos">
+  <div>
+    <div class="eyebrow">Qui suis-je ?</div>
+    <h2>Une passion, un univers, une histoire.</h2>
+    <p>
+      STORY MODEL CAR est avant tout un projet personnel
+      né d'une passion pour l'automobile et les modèles réduits.
+    </p>
+    <p>
+      À travers ce portfolio, je partage mes réalisations,
+      mes idées, mes créations et les différentes étapes
+      de mon travail.
+    </p>
+    <a href="#contact" class="button">ME CONTACTER</a>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© Story Model Car</span>
-      <span>Diorama • Personnalisation • Assemblage • Accessoires</span>
-    </div>
-  </footer>
+  <div class="about-image">
+    <img src="images/atelier.jpg" alt="Atelier de création miniature">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">Restons en contact</div>
+  <h2>Envie de découvrir mon univers ?</h2>
+  <p>
+    Retrouvez mes créations et suivez l'évolution
+    de STORY MODEL CAR sur les réseaux sociaux.
+  </p>
+
+  <div class="socials">
+    <a href="#" target="_blank">Facebook</a>
+    <a href="#" target="_blank">Instagram</a>
+    <a href="#" target="_blank">TikTok</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">STORY <span>MODEL CAR</span></div>
+  <p>La passion automobile à l'échelle miniature.</p>
+  <p>© 2026 STORY MODEL CAR – Portfolio personnel</p>
+</footer>
+
 </body>
 </html>
