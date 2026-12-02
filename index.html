@@ -1,405 +1,108 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Story Model Car | Portfolio</title>
-<meta name="description" content="Découvrez l'univers Story Model Car : voitures miniatures, dioramas et créations personnalisées.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Model Car – Dioramas, personnalisation, assemblage, accessoires</title>
+<meta name="description" content="Dioramas, personnalisation, assemblage et accessoires pour les passionnés de miniatures automobiles.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root {
-  --red: #d92332;
-  --dark: #202124;
-  --grey: #777;
-  --light: #f6f6f6;
-}
+*{box-sizing:border-box}
+:root{--bg:#F6F2EA;--ink:#15151A;--muted:#3A3A42;--red:#C8161F;--red-dark:#B3151F;--line:#E4DDD0}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.cap{font-family:Oswald,sans-serif;text-transform:uppercase}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.brand img{height:64px;width:auto}
+nav{display:flex;flex-wrap:wrap}
+nav a{font-size:15px;font-weight:500;padding:12px 10px}
+nav a:hover{color:var(--red-dark)}
 
-html { scroll-behavior: smooth; }
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero-text{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red-dark)}
+.hero h1{margin:0;font-size:clamp(38px,7vw,64px);line-height:1.02}
+.hero p{margin:0;font-size:clamp(16px,2.4vw,18px);line-height:1.6;color:var(--muted);max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:600;font-size:16px;text-align:center;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-line{border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.hero-logo{flex:1 1 340px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;justify-content:center}
+.hero-logo img{width:100%;max-width:400px}
 
-body {
-  font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: white;
-  line-height: 1.6;
-}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card i{display:block;height:4px;width:40px;background:var(--red);margin-bottom:8px}
+.card h2{margin:0;font-size:22px;letter-spacing:.5px}
+.card p{margin:0;font-size:15px;color:#4A4A52}
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:40px;font-size:14px;color:#4A4A52}
 
-header {
-  height: 85px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #eee;
-  background: white;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.logo span { color: var(--red); }
-
-nav {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-nav a {
-  font-size: 13px;
-  font-weight: 600;
-  transition: color .2s;
-}
-
-nav a:hover { color: var(--red); }
-
-.hero {
-  padding: 95px 7%;
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  background: var(--light);
-}
-
-.hero-content {
-  max-width: 650px;
-}
-
-.eyebrow {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(38px, 6vw, 68px);
-  line-height: 1.1;
-  margin: 20px 0;
-  letter-spacing: -2px;
-}
-
-h1 span { color: var(--red); }
-
-.hero p {
-  color: var(--grey);
-  max-width: 480px;
-  font-size: 16px;
-  margin-bottom: 30px;
-}
-
-.button {
-  display: inline-block;
-  padding: 14px 25px;
-  background: var(--red);
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  border-radius: 3px;
-  transition: .2s;
-}
-
-.button:hover {
-  background: #ad1825;
-  transform: translateY(-2px);
-}
-
-section {
-  padding: 85px 7%;
-}
-
-.section-title {
-  margin-bottom: 40px;
-}
-
-.section-title h2 {
-  font-size: 34px;
-  margin-bottom: 8px;
-}
-
-.section-title p {
-  color: var(--grey);
-  font-size: 14px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.card {
-  overflow: hidden;
-  background: white;
-}
-
-.card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  display: block;
-  transition: transform .4s;
-}
-
-.card:hover img { transform: scale(1.04); }
-
-.card-image { overflow: hidden; }
-
-.card h3 {
-  font-size: 17px;
-  margin-top: 15px;
-}
-
-.card p {
-  color: var(--grey);
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-.about {
-  background: var(--light);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-}
-
-.about h2 {
-  font-size: 35px;
-  margin: 15px 0;
-}
-
-.about p {
-  color: var(--grey);
-  font-size: 15px;
-  margin-bottom: 20px;
-}
-
-.about-image img {
-  width: 100%;
-  height: 330px;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.contact {
-  text-align: center;
-}
-
-.contact p {
-  color: var(--grey);
-  margin: 15px auto 25px;
-}
-
-footer {
-  padding: 35px 7%;
-  background: #202124;
-  color: white;
-  text-align: center;
-}
-
-footer .logo { margin-bottom: 12px; }
-
-footer p {
-  font-size: 12px;
-  color: #aaa;
-}
-
-.socials {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 20px 0;
-}
-
-.socials a {
-  font-size: 13px;
-  color: white;
-}
-
-.socials a:hover { color: #ff5965; }
-
-@media (max-width: 768px) {
-  header {
-    height: auto;
-    min-height: 75px;
-    padding: 18px 5%;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  nav {
-    width: 100%;
-    gap: 18px;
-    overflow-x: auto;
-    padding-bottom: 5px;
-  }
-
-  nav a { white-space: nowrap; }
-
-  .hero {
-    padding: 75px 6%;
-    min-height: 430px;
-  }
-
-  section { padding: 60px 6%; }
-
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .about-image img { height: 260px; }
-}
-
-@media (max-width: 480px) {
-  .gallery { grid-template-columns: 1fr; }
-
-  .card img { height: 240px; }
-
-  .section-title h2,
-  .about h2 { font-size: 28px; }
-
-  h1 { letter-spacing: -1px; }
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header .wrap{justify-content:center;text-align:center}
+  nav{justify-content:center}
+  .hero{gap:32px;padding-top:32px;padding-bottom:32px}
+  .hero-logo{padding:20px}
+  .btn{flex:1 1 100%}
+  footer .wrap{flex-direction:column;text-align:center}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a href="#" class="logo">STORY <span>MODEL CAR</span></a>
-
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#realisations">Réalisations</a>
-    <a href="#dioramas">Dioramas</a>
-    <a href="#apropos">À propos</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Story Model Car – accueil"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#">Accueil</a>
+      <a href="#dioramas">Dioramas</a>
+      <a href="#personnalisation">Personnalisation</a>
+      <a href="#assemblage">Assemblage</a>
+      <a href="#accessoires">Accessoires</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-
-<section class="hero" id="accueil">
-  <div class="hero-content">
-    <div class="eyebrow">Passion automobile miniature</div>
-
-    <h1>
-      L'automobile<br>
-      en version <span>miniature.</span>
-    </h1>
-
-    <p>
-      Bienvenue dans mon univers dédié aux voitures miniatures,
-      aux dioramas et aux créations personnalisées.
-      Chaque modèle raconte une histoire.
-    </p>
-
-    <a href="#realisations" class="button">
-      DÉCOUVRIR MES CRÉATIONS
-    </a>
-  </div>
-</section>
-
-<section id="realisations">
-  <div class="section-title">
-    <div class="eyebrow">Mon univers</div>
-    <h2>Mes réalisations</h2>
-    <p>Quelques modèles et créations qui font vivre ma passion.</p>
-  </div>
-
-  <div class="gallery">
-
-    <article class="card">
-      <div class="card-image">
-        <img src="images/voiture-01.jpg" alt="Voiture miniature">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <div class="kicker">Maquettes &amp; miniatures</div>
+      <h1>Chaque maquette raconte une histoire</h1>
+      <p>Dioramas, personnalisation, assemblage et accessoires pour les passionnés de miniatures automobiles.</p>
+      <div class="btns">
+        <a class="btn btn-red" href="#dioramas">Voir les réalisations</a>
+        <a class="btn btn-line" href="#contact">Me contacter</a>
       </div>
-      <h3>Voitures miniatures</h3>
-      <p>Une collection de modèles à découvrir.</p>
-    </article>
+    </div>
+    <div class="hero-logo"><img src="logo.png" alt="Logo Story Model Car"></div>
+  </section>
 
-    <article class="card" id="dioramas">
-      <div class="card-image">
-        <img src="images/diorama-01.jpg" alt="Diorama miniature">
-      </div>
-      <h3>Dioramas</h3>
-      <p>Des décors pour raconter une histoire.</p>
-    </article>
-
-    <article class="card">
-      <div class="card-image">
-        <img src="images/personnalisation-01.jpg" alt="Personnalisation miniature">
-      </div>
-      <h3>Personnalisation</h3>
-      <p>Des modèles transformés avec passion.</p>
-    </article>
-
-  </div>
-</section>
-
-<section class="about" id="apropos">
-  <div>
-    <div class="eyebrow">Qui suis-je ?</div>
-    <h2>Une passion, un univers, une histoire.</h2>
-    <p>
-      STORY MODEL CAR est avant tout un projet personnel
-      né d'une passion pour l'automobile et les modèles réduits.
-    </p>
-    <p>
-      À travers ce portfolio, je partage mes réalisations,
-      mes idées, mes créations et les différentes étapes
-      de mon travail.
-    </p>
-    <a href="#contact" class="button">ME CONTACTER</a>
-  </div>
-
-  <div class="about-image">
-    <img src="images/atelier.jpg" alt="Atelier de création miniature">
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="eyebrow">Restons en contact</div>
-  <h2>Envie de découvrir mon univers ?</h2>
-  <p>
-    Retrouvez mes créations et suivez l'évolution
-    de STORY MODEL CAR sur les réseaux sociaux.
-  </p>
-
-  <div class="socials">
-    <a href="#" target="_blank">Facebook</a>
-    <a href="#" target="_blank">Instagram</a>
-    <a href="#" target="_blank">TikTok</a>
-  </div>
-</section>
-
+  <section class="wrap cards" aria-label="Nos activités">
+    <article class="card" id="dioramas"><i></i><h2>Diorama</h2><p>Des scènes miniatures pour mettre vos modèles en situation.</p></article>
+    <article class="card" id="personnalisation"><i></i><h2>Personnalisation</h2><p>Peintures, finitions et détails sur mesure.</p></article>
+    <article class="card" id="assemblage"><i></i><h2>Assemblage</h2><p>Montage soigné de kits et de maquettes.</p></article>
+    <article class="card" id="accessoires"><i></i><h2>Accessoires</h2><p>Les petits plus qui donnent vie à une vitrine.</p></article>
+  </section>
 </main>
 
-<footer>
-  <div class="logo">STORY <span>MODEL CAR</span></div>
-  <p>La passion automobile à l'échelle miniature.</p>
-  <p>© 2026 STORY MODEL CAR – Portfolio personnel</p>
+<footer id="contact">
+  <div class="wrap">
+    <span>© 2026 Story Model Car</span>
+    <span>Diorama · Personnalisation · Assemblage · Accessoires</span>
+  </div>
 </footer>
 
 </body>
