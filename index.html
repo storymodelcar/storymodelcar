@@ -50,6 +50,9 @@ nav a:hover{color:var(--red-dark)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:64px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card{transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.more{margin-top:8px;font-size:14px;font-weight:600;color:var(--red-dark)}
 .card i{display:block;height:4px;width:40px;background:var(--red);margin-bottom:8px}
 .card h2{margin:0;font-size:22px;letter-spacing:.5px}
 .card p{margin:0;font-size:15px;color:#4A4A52}
@@ -92,18 +95,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
       <h1>Chaque maquette raconte une histoire</h1>
       <p>Dioramas, personnalisation, assemblage et accessoires pour les passionnés de miniatures automobiles.</p>
       <div class="btns">
-        <a class="btn btn-red" href="#dioramas">Voir les réalisations</a>
-        <a class="btn btn-line" href="#contact">Nous contacter</a>
+        <a class="btn btn-red" href="diorama.html">Voir les réalisations</a>
+        <a class="btn btn-line" href="#contact">Me contacter</a>
       </div>
     </div>
     <div class="hero-logo"><img src="logo.png" alt="Logo Story Model Car"></div>
   </section>
 
   <section class="wrap cards" aria-label="Nos activités">
-    <article class="card" id="dioramas"><i></i><h2>Diorama</h2><p>Des scènes miniatures pour mettre vos modèles en situation.</p></article>
-    <article class="card" id="personnalisation"><i></i><h2>Personnalisation</h2><p>Peintures, finitions et détails sur mesure.</p></article>
-    <article class="card" id="assemblage"><i></i><h2>Assemblage</h2><p>Montage soigné de kits et de maquettes.</p></article>
-    <article class="card" id="accessoires"><i></i><h2>Accessoires</h2><p>Les petits plus qui donnent vie à une vitrine.</p></article>
+    <a class="card" href="diorama.html"><i></i><h2>Diorama</h2><p>Des scènes miniatures pour mettre vos modèles en situation.</p><span class="more">Découvrir →</span></a>
+    <a class="card" href="personnalisation.html"><i></i><h2>Personnalisation</h2><p>Peintures, finitions et détails sur mesure.</p><span class="more">Découvrir →</span></a>
+    <a class="card" href="assemblage.html"><i></i><h2>Assemblage</h2><p>Montage soigné de kits et de maquettes.</p><span class="more">Découvrir →</span></a>
+    <a class="card" href="accessoires.html"><i></i><h2>Accessoires</h2><p>Les petits plus qui donnent vie à une vitrine.</p><span class="more">Découvrir →</span></a>
   </section>
 </main>
 
