@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnalisation – Story Model Car</title>
+<meta name="description" content="Peintures, finitions et détails sur mesure : donnez à une miniature une allure qui n’appartient qu’à elle.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F6F2EA;--ink:#15151A;--muted:#3A3A42;--red:#C8161F;--red-dark:#B3151F;--line:#E4DDD0}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.cap{font-family:Oswald,sans-serif;text-transform:uppercase}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.brand img{height:64px;width:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center}
+.social{display:flex;gap:4px}
+.social a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink)}
+.social a:hover{background:var(--red);color:#fff}
+.social svg{width:22px;height:22px;fill:currentColor}
+.social svg.stroke{fill:none;stroke:currentColor;stroke-width:2}
+.social svg.stroke .dot{fill:currentColor;stroke:none}
+.menu{display:flex;flex-wrap:wrap;align-items:center}
+
+nav a{font-size:15px;font-weight:500;padding:12px 10px}
+nav a:hover{color:var(--red-dark)}
+
+.page-head{padding-top:32px;padding-bottom:8px;display:flex;flex-direction:column;gap:16px}
+.back{font-size:14px;font-weight:600;color:var(--red-dark)}
+.back:hover{text-decoration:underline}
+.page-head h1{margin:0;font-size:clamp(38px,7vw,64px);line-height:1.02}
+.page-head p{margin:0;font-size:clamp(16px,2.4vw,19px);line-height:1.6;color:var(--muted);max-width:680px}
+.bar{display:block;height:4px;width:56px;background:var(--red)}
+.section{padding-top:40px;padding-bottom:8px}
+.section h2{margin:0 0 20px;font-size:26px;letter-spacing:.5px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.item{display:flex;flex-direction:column;gap:10px}
+.ph{background:#E6E0D4;border:1px solid var(--line);border-radius:8px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#4A4A52}
+.ph b{background:#fff;padding:5px 9px;border-radius:4px;color:var(--ink)}
+.item h3{margin:0;font-size:20px;letter-spacing:.3px}
+.item p{margin:0;font-size:15px;color:#4A4A52}
+.item small{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--red-dark)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.list li strong{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:20px;letter-spacing:.4px}
+.list li span{font-size:15px;color:#4A4A52}
+.cta{margin-top:56px;margin-bottom:64px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{margin:0;font-size:clamp(24px,4vw,32px)}
+.cta p{margin:6px 0 0;color:var(--muted)}
+.btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:600;font-size:16px;text-align:center;background:var(--red);color:#fff}
+.btn:hover{background:var(--red-dark)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:40px;font-size:14px;color:#4A4A52}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header .wrap{justify-content:center;text-align:center}
+  nav{justify-content:center}
+  .social{width:100%;justify-content:center}
+  .cta{padding:22px}
+  .btn{width:100%}
+  footer .wrap{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Story Model Car – accueil"></a>
+    <nav aria-label="Réseaux sociaux">
+      <div class="social">
+        <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.5" cy="6.5" r="1.2"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22.5 7.2a2.6 2.6 0 0 0-1.8-1.8C19.1 5 12 5 12 5s-7.1 0-8.7.4A2.6 2.6 0 0 0 1.5 7.2C1 8.8 1 12 1 12s0 3.2.5 4.8a2.6 2.6 0 0 0 1.8 1.8C4.9 19 12 19 12 19s7.1 0 8.7-.4a2.6 2.6 0 0 0 1.8-1.8c.5-1.6.5-4.8.5-4.8s0-3.2-.5-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-head">
+    <a class="back" href="index.html">← Retour à l’accueil</a>
+    <h1>Personnalisation</h1>
+    <span class="bar"></span>
+    <p>Peintures, finitions et détails sur mesure : donnez à une miniature une allure qui n’appartient qu’à elle.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>Avant / Après</h2>
+    <div class="duo">
+      <div class="item"><div class="ph"><b>[PHOTO AVANT]</b></div><h3>Avant</h3><p>[Le modèle d’origine.]</p></div>
+      <div class="item"><div class="ph"><b>[PHOTO APRÈS]</b></div><h3>Après</h3><p>[Le résultat personnalisé.]</p></div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <h2>Ce qui peut être personnalisé</h2>
+    <ul class="list">
+      <li><strong>Peintures</strong><span>[Couleurs, teintes, effets.]</span></li>
+      <li><strong>Finitions</strong><span>[Vernis, patine, vieillissement.]</span></li>
+      <li><strong>Détails</strong><span>[Plaques, décalques, intérieur…]</span></li>
+    </ul>
+  </section>
+  <section class="wrap section">
+    <h2>Autres réalisations</h2>
+    <div class="grid">
+      <article class="item">
+        <div class="ph"><b>[PHOTO]</b></div>
+        <small>[Modèle de voiture]</small>
+        <h3>[Titre 1]</h3>
+        <p>[Description courte de la personnalisation.]</p>
+      </article>
+      <article class="item">
+        <div class="ph"><b>[PHOTO]</b></div>
+        <small>[Modèle de voiture]</small>
+        <h3>[Titre 2]</h3>
+        <p>[Description courte de la personnalisation.]</p>
+      </article>
+      <article class="item">
+        <div class="ph"><b>[PHOTO]</b></div>
+        <small>[Modèle de voiture]</small>
+        <h3>[Titre 3]</h3>
+        <p>[Description courte de la personnalisation.]</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta" id="contact">
+      <div><h2>Une idée, une histoire ?</h2><p>Parlons de votre projet de personnalisation.</p></div>
+      <a class="btn" href="contact.html">Nous contacter</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Story Model Car</span>
+    <span>Diorama · Personnalisation · Assemblage · Accessoires</span>
+  </div>
+</footer>
+
+</body>
+</html>
